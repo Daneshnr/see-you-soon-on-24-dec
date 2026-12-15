@@ -8,9 +8,9 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="See You Soon!">
 <meta property="og:description" content="A little dinner is waiting for you. Solve a riddle each day to find your way to us.">
-<meta property="og:image" content="https://daneshnr.github.io/see-you-soon/preview.png">
+<meta property="og:image" content="https://daneshnr.github.io/see-you-soon-on-24-dec/preview.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://daneshnr.github.io/see-you-soon/">
+<meta property="og:url" content="https://daneshnr.github.io/see-you-soon-on-24-dec/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="A little dinner is waiting for you. Solve a riddle each day to find your way to us.">
 
@@ -55,6 +55,7 @@ h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clam
 .come{margin-top:12px;text-align:center;color:#fbe7a9;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.3rem;line-height:1.3}
 .go{display:none;margin-top:16px;text-align:center}
 .go a{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#2c3575;text-decoration:none;font-weight:700;border-radius:999px;padding:15px 26px;font-size:1.02rem;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.go a span{text-align:left;line-height:1.3}.go a small{display:block;font-size:.88rem;font-weight:400;margin-top:2px}
 .go p{margin-bottom:12px;color:#fbe7a9;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.4rem}
 .lock{text-align:center;padding:14px 0}
 .lock h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.6rem;font-weight:600}
@@ -138,7 +139,7 @@ function render(){renderDays();var c=$('card'),i=sel;
  r.o.forEach(function(t,k){h+='<button class="opt'+(solved[i]&&k===r.a?' right':'')+'" data-k="'+k+'"'+(solved[i]?' disabled':'')+'><i>'+L[k]+'</i><span>'+t+'</span></button>'});
  h+='</div><p class="msg'+(solved[i]?' ok':'')+'" id="msg">'+(solved[i]?'Correct! '+r.why:'Choose the answer you think is right.')+'</p>';
  if(solved[i]&&i<R.length-1&&!unlocked(i+1))h+='<p class="come">Come back tomorrow ('+label(i+1)+') to solve another riddle!</p>';
- if(i===R.length-1)h+='<div class="go" id="go"><p>You solved it!</p><a href="'+MAPS_URL+'" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7Z" fill="#2c3575"/><circle cx="12" cy="9" r="2.8" fill="#e9b44c"/></svg>Get Directions to join us for dinner</a></div>';
+ if(i===R.length-1)h+='<div class="go" id="go"><p>You solved it!</p><a href="'+MAPS_URL+'" target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-4-3-7-7-7Z" fill="#2c3575"/><circle cx="12" cy="9" r="2.8" fill="#e9b44c"/></svg><span>Get Directions to join us for dinner<br><small>between 7:30 - 8:00 PM</small></span></a></div>';
  c.innerHTML=h;
  if(i===R.length-1&&solved[i])$('go').style.display='block';
  if(!solved[i])Array.prototype.forEach.call(c.querySelectorAll('.opt'),function(b){b.onclick=function(){answer(+b.dataset.k,b)}})}
